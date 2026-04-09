@@ -1,0 +1,172 @@
+/* The Dark Mode Vibe */
+body {
+  background-color: #1a1a1a; /* Soft Black */
+  color: white;
+  font-family: sans-serif; /* Pick a clean font like Helvetica or Roboto */
+}
+.logo {
+  font-weight: bold;
+  justify-content: center;
+  font-size: 100px;
+  color: hsla(20, 97%, 45%, 1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: yellowgreen;
+  text-align: center;
+
+  background: linear-gradient(
+    0deg,
+    hsla(20, 97%, 45%, 1) 0%,
+    hsla(23, 100%, 2%, 1) 0%,
+    hsla(25, 98%, 45%, 1) 40%,
+    hsla(60, 100%, 45%, 1) 49%,
+    hsla(27, 100%, 45%, 1) 58%,
+    hsla(252, 91%, 34%, 1) 90%,
+    hsla(233, 100%, 2%, 1) 100%
+  );
+
+  background: -moz-linear-gradient(
+    0deg,
+    hsla(20, 97%, 45%, 1) 0%,
+    hsla(23, 100%, 2%, 1) 0%,
+    hsla(25, 98%, 45%, 1) 40%,
+    hsla(60, 100%, 45%, 1) 49%,
+    hsla(27, 100%, 45%, 1) 58%,
+    hsla(252, 91%, 34%, 1) 90%,
+    hsla(233, 100%, 2%, 1) 100%
+  );
+
+  background: -webkit-linear-gradient(
+    0deg,
+    hsla(20, 97%, 45%, 1) 0%,
+    hsla(23, 100%, 2%, 1) 0%,
+    hsla(25, 98%, 45%, 1) 40%,
+    hsla(60, 100%, 45%, 1) 49%,
+    hsla(27, 100%, 45%, 1) 58%,
+    hsla(252, 91%, 34%, 1) 90%,
+    hsla(233, 100%, 2%, 1) 100%
+  );
+
+  filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#E24D03", endColorstr="#080300", GradientType=1 );
+}
+.menu {
+  display: flex;
+  font-size: 18px;
+  gap: 20px;
+  list-style-type: none;
+  justify-content: end;
+}
+/* The Ableton Layout Trick */
+.content-block {
+  display: flex;
+  flex-direction: row; /* Side by side on desktop */
+  justify-content: center;
+  padding: 4rem;
+}
+
+/* The Accent Colors */
+h1,
+h2 {
+  color: #fddd29; /* Gold/Yellow */
+}
+h1 {
+  display: flex;
+  justify-content: center;
+  font-size: 45px;
+}
+p {
+  display: flex;
+  justify-content: center;
+  font-size: 35px;
+}
+
+a {
+  color: #e24d03; /* Orange */
+  text-decoration: none;
+}
+
+/* RESPONSIVENESS (The Magic) */
+/* When the screen is smaller than 768px (tablets/phones), stack them */
+@media (max-width: 768px) {
+  .content-block {
+    flex-direction: column; /* Stack vertically */
+    padding: 2rem;
+  }
+  @media (max-width: 768px) {
+    .image-box {grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+  /* Optional: Reorder items so image is always on top on mobile */
+  .reverse {
+    flex-direction: column-reverse;
+  }
+}
+img {
+  max-width: 45%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.text-box,
+.image-box {
+  flex: 1;
+  gap: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.image-box img {
+  transition: transform 0.3 ease;
+  width: 100%;
+  height: 300px;
+  display: block;
+  object-fit: cover;
+  border-radius: 0;
+}
+.content-block:hover .image-box img {
+  transform: scale(1.02);
+  box-shadow: 0 10px 20px rgba(253, 221, 41, 0.2);
+}
+.menu a {
+  transition: color 0.2s ease;
+}
+.menu a:hover {
+  color: #fddd29;
+  text-decoration: underline;
+}
+.menu li a {
+  background-size: 200% auto;
+  transition background-position: 0.5 ease, ;
+  text-decoration: none;
+  color: black;
+  border: 2px solid #333;
+  border-radius: 4px;
+  padding: 8px 16px;
+  transition: all 0.3s;
+  background-color: hsla(20, 97%, 45%, 1);  background: linear-gradient(90deg, hsla(20, 97%, 45%, 1) 0%, hsla(34, 98%, 45%, 1) 40%, hsla(60, 100%, 45%, 1) 49%, hsla(41, 99%, 45%, 1) 58%, hsla(20, 97%, 45%, 1) 100%);  background: -moz-linear-gradient(90deg, hsla(20, 97%, 45%, 1) 0%, hsla(34, 98%, 45%, 1) 40%, hsla(60, 100%, 45%, 1) 49%, hsla(41, 99%, 45%, 1) 58%, hsla(20, 97%, 45%, 1) 100%);  background: -webkit-linear-gradient(90deg, hsla(20, 97%, 45%, 1) 0%, hsla(34, 98%, 45%, 1) 40%, hsla(60, 100%, 45%, 1) 49%, hsla(41, 99%, 45%, 1) 58%, hsla(20, 97%, 45%, 1) 100%);  filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#E24D03", endColorstr="#E48202", GradientType=1 );;
+}
+.text-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-section:hover img {
+  box-shadow: 0 10px 20px rgba(253, 221, 41, 0.2);
+}
+.hero-section {
+  text-align: center;
+  padding: 40px 20px;
+}
+.hero-section-images {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.tail__end {
+  background-color: #111;
+  padding: 40px 20px;
+  border-top: 2px solid #fddd29;
+  margin-top: 50px;
+}
