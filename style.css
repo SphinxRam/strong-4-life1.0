@@ -53,7 +53,7 @@ body {
   font-size: 18px;
   gap: 20px;
   list-style-type: none;
-  justify-content: end;
+  justify-content: center;
 }
 /* The Ableton Layout Trick */
 .content-block {
@@ -92,10 +92,11 @@ a {
     padding: 2rem;
   }
   @media (max-width: 768px) {
-    .image-box {grid-template-columns: 1fr;
-    gap: 0;
+    .image-box {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
   }
-}
 
   /* Optional: Reorder items so image is always on top on mobile */
   .reverse {
@@ -108,6 +109,10 @@ img {
   display: block;
   border-radius: 8px;
 }
+img:hover {
+  transform: scale(1.04);
+  transition: 0.4s ease-in;
+}
 .text-box,
 .image-box {
   flex: 1;
@@ -115,6 +120,7 @@ img {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  float: left;
 }
 .image-box img {
   transition: transform 0.3 ease;
@@ -123,10 +129,12 @@ img {
   display: block;
   object-fit: cover;
   border-radius: 0;
+  float: left;
 }
 .content-block:hover .image-box img {
-  transform: scale(1.02);
+  transform: scale(1.04);
   box-shadow: 0 10px 20px rgba(253, 221, 41, 0.2);
+  transition: 0.4s ease-in;
 }
 .menu a {
   transition: color 0.2s ease;
@@ -137,14 +145,41 @@ img {
 }
 .menu li a {
   background-size: 200% auto;
-  transition background-position: 0.5 ease, ;
+  transition:
+    background-position 0.5s ease,
+    all 0.3s;
   text-decoration: none;
   color: black;
   border: 2px solid #333;
   border-radius: 4px;
   padding: 8px 16px;
   transition: all 0.3s;
-  background-color: hsla(20, 97%, 45%, 1);  background: linear-gradient(90deg, hsla(20, 97%, 45%, 1) 0%, hsla(34, 98%, 45%, 1) 40%, hsla(60, 100%, 45%, 1) 49%, hsla(41, 99%, 45%, 1) 58%, hsla(20, 97%, 45%, 1) 100%);  background: -moz-linear-gradient(90deg, hsla(20, 97%, 45%, 1) 0%, hsla(34, 98%, 45%, 1) 40%, hsla(60, 100%, 45%, 1) 49%, hsla(41, 99%, 45%, 1) 58%, hsla(20, 97%, 45%, 1) 100%);  background: -webkit-linear-gradient(90deg, hsla(20, 97%, 45%, 1) 0%, hsla(34, 98%, 45%, 1) 40%, hsla(60, 100%, 45%, 1) 49%, hsla(41, 99%, 45%, 1) 58%, hsla(20, 97%, 45%, 1) 100%);  filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#E24D03", endColorstr="#E48202", GradientType=1 );;
+  background-color: hsla(20, 97%, 45%, 1);
+  background: linear-gradient(
+    90deg,
+    hsla(20, 97%, 45%, 1) 0%,
+    hsla(34, 98%, 45%, 1) 40%,
+    hsla(60, 100%, 45%, 1) 49%,
+    hsla(41, 99%, 45%, 1) 58%,
+    hsla(20, 97%, 45%, 1) 100%
+  );
+  background: -moz-linear-gradient(
+    90deg,
+    hsla(20, 97%, 45%, 1) 0%,
+    hsla(34, 98%, 45%, 1) 40%,
+    hsla(60, 100%, 45%, 1) 49%,
+    hsla(41, 99%, 45%, 1) 58%,
+    hsla(20, 97%, 45%, 1) 100%
+  );
+  background: -webkit-linear-gradient(
+    90deg,
+    hsla(20, 97%, 45%, 1) 0%,
+    hsla(34, 98%, 45%, 1) 40%,
+    hsla(60, 100%, 45%, 1) 49%,
+    hsla(41, 99%, 45%, 1) 58%,
+    hsla(20, 97%, 45%, 1) 100%
+  );
+  filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#E24D03", endColorstr="#E48202", GradientType=1 );
 }
 .text-box {
   display: flex;
@@ -167,16 +202,18 @@ img {
 
 .image_box_4_grid {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  border: 0;
+  padding: 0;
   align-items: center;
-  }
-  .image_box_4_grid img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 6px;
-  }
+}
+.image_box_4_grid img {
+  max-width: 100%;
+  height: 250px;
+  /*object-fit: cover;*/
+  border-radius: 6px;
+}
 .tail__end {
   background-color: #111;
   padding: 40px 20px;
